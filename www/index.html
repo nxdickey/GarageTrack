@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GARAGE-TRACK // Buku Servis Motor</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      /* SPORT ELEGANT GABUNGAN - inline SVG, anti gagal tanpa file eksternal */
+      --bg-sport-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M0 64L64 0'/%3E%3Cpath d='M-16 16L16 -16'/%3E%3Cpath d='M48 80L80 48'/%3E%3C/g%3E%3Cpath d='M0 0h8v8H0zm8 8h8v8H8z' fill='%23ef233c' fill-opacity='0.03'/%3E%3C/svg%3E");
+      --surface: #14181f;
+      --surface-2: #1c222b;
+      --accent: #ef233c;
+      --accent-hover: #d90429;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #262e3a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(180deg, rgba(239, 35, 60, 0.06) 0%, rgba(11, 13, 16, 0) 260px),
+        var(--bg-sport-svg),
+        radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 100% 100%, 64px 64px, 20px 20px;
+      color: var(--text);
+      padding: 16px;
+      max-width: 980px;
+      margin: auto;
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #171c24 0%, #0f1318 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -30px;
+      width: 170px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(239, 35, 60, 0.08));
+      transform: skewX(-24deg);
+      pointer-events: none;
+    }
+    .brand { position: relative; z-index: 1; }
+    .brand h1 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+    .brand h1 span { color: var(--accent); text-shadow: 0 0 14px rgba(239, 35, 60, 0.45); }
+    .brand p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* BUTTONS */
+    .btn {
+      padding: 9px 15px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #b91c2e 100%);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(239, 35, 60, 0.35);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--muted); background: #232b36; }
+    .btn-danger {
+      background: rgba(239, 35, 60, 0.15);
+      border: 1px solid rgba(239, 35, 60, 0.4);
+      color: #ff6b7a;
+    }
+    .btn-danger:hover { background: rgba(239, 35, 60, 0.28); }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-wa:hover { background: #15803d; }
+
+    /* TABS MOTOR */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transform: skewX(-10deg);
+      transition: 0.2s;
+    }
+    .tab span { display: inline-block; transform: skewX(10deg); }
+    .tab:hover { border-color: var(--accent); color: #fff; }
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent) 0%, #b91c2e 100%);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(239, 35, 60, 0.4);
+    }
+
+    /* CARDS */
+    .card {
+      background: linear-gradient(180deg, rgba(28, 34, 43, 0.65) 0%, var(--surface) 44px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+
+    .motor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .motor-title h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+    .motor-title .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .plate-tag {
+      background: #000;
+      border: 1px solid #475569;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-family: monospace;
+    }
+    .type-tag {
+      background: var(--surface-2);
+      color: #38bdf8;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* ODOMETER DISPLAY */
+    .km-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0a0c0f;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+    }
+    .km-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+    .km-box input {
+      width: 120px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 900;
+      font-family: 'Courier New', monospace;
+      text-align: right;
+      outline: none;
+    }
+    .km-unit {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* STATS BAR */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 2px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-box .num { font-size: 1.35rem; font-weight: 900; margin-top: 2px; }
+    .stat-box .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+
+    /* FORM */
+    .section-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      display: inline-block;
+      transform: skewX(-15deg);
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      background: #0d1015;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(239, 35, 60, 0.16); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      background: #0f1318;
+    }
+    tbody tr:hover { background: rgba(255,255,255,0.025); }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-danger { background: rgba(239, 35, 60, 0.18); color: #ff6b7a; border: 1px solid rgba(239, 35, 60, 0.45); }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal h3 {
+      text-transform: uppercase;
+      font-style: italic;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .empty { text-align: center; padding: 30px; color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>GARAGE<span>TRACK</span></h1>
+      <p>Manajemen &amp; Pengingat Servis Multi-Motor</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; position:relative; z-index:1;">
+      <button class="btn btn-primary" onclick="openAddMotorModal()">+ Tambah Motor</button>
+      <button class="btn btn-outline" onclick="exportData()">Backup</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Restore</button>
+      <button class="btn btn-danger" onclick="resetAllData()">Reset</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+    </div>
+  </header>
+
+  <div id="motorTabs" class="tabs"></div>
+  <div id="mainContent"></div>
+
+  <!-- Modal Tambah Motor -->
+  <div id="addMotorModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Tambah Unit Motor</h3>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:18px;">
+        <div>
+          <label>Nama / Merk Motor</label>
+          <input type="text" id="newMotorName" placeholder="Contoh: Honda Vario 110 / Supra X 125" />
+        </div>
+        <div>
+          <label>Plat Nomor</label>
+          <input type="text" id="newMotorPlate" placeholder="Contoh: D 1234 XYZ" />
+        </div>
+        <div>
+          <label>Tipe Transmisi</label>
+          <select id="newMotorType">
+            <option value="Matic">Matic (Oli Gardan, V-Belt, Roller)</option>
+            <option value="Bebek/Sport">Bebek / Sport (Rantai &amp; Gir)</option>
+          </select>
+        </div>
+        <div>
+          <label>Odometer Saat Ini (KM)</label>
+          <input type="number" id="newMotorKm" placeholder="Contoh: 25000" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline" onclick="closeAddMotorModal()">Batal</button>
+        <button class="btn btn-primary" onclick="saveNewMotor()">Simpan Unit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'garage_track_motor_v1';
+
+    const DEFAULT_ITEMS = {
+      'Matic': [
+        { name: 'Oli Mesin', intervalType: 'km', intervalValue: 2500 },
+        { name: 'Oli Gardan', intervalType: 'km', intervalValue: 8000 },
+        { name: 'V-Belt & Roller', intervalType: 'km', intervalValue: 24000 },
+        { name: 'Filter Udara', intervalType: 'km', intervalValue: 12000 },
+        { name: 'Busi', intervalType: 'km', intervalValue: 8000 },
+        { name: 'Kampas Rem Depan/Belakang', intervalType: 'km', intervalValue: 10000 },
+        { name: 'Aki', intervalType: 'month', intervalValue: 24 }
+      ],
+      'Bebek/Sport': [
+        { name: 'Oli Mesin', intervalType: 'km', intervalValue: 2500 },
+        { name: 'Rantai & Gir Set', intervalType: 'km', intervalValue: 15000 },
+        { name: 'Filter Udara', intervalType: 'km', intervalValue: 12000 },
+        { name: 'Busi', intervalType: 'km', intervalValue: 8000 },
+        { name: 'Kampas Rem Depan/Belakang', intervalType: 'km', intervalValue: 10000 },
+        { name: 'Aki', intervalType: 'month', intervalValue: 24 }
+      ]
+    };
+
+    const INITIAL_DATA = {
+      activeMotorId: 'm1',
+      motors: [
+        {
+          id: 'm1',
+          name: 'Motor Matic (Contoh)',
+          plate: 'D 0000 XX',
+          type: 'Matic',
+          currentKm: 15200,
+          records: [
+            { id: 'r1', part: 'Oli Mesin', date: '2026-11-15', km: 13000, intervalType: 'km', intervalKm: 2500, intervalMonths: 0, notes: 'Oli MPX2' },
+            { id: 'r2', part: 'Oli Gardan', date: '2026-06-10', km: 8000, intervalType: 'km', intervalKm: 8000, intervalMonths: 0, notes: 'Oli gear standar' }
+          ]
+        }
+      ]
+    };
+
+    // === HELPER FORMAT TANGGAL (SIMPAN: YYYY-MM-DD, TAMPIL: DD/MM/YYYY) ===
+    function formatDateID(isoDate) {
+      if (!isoDate) return '-';
+      const s = String(isoDate).trim();
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) return s;
+      const parts = s.slice(0, 10).split('-');
+      if (parts.length !== 3) return s;
+      const [y, m, d] = parts;
+      return `${d}/${m}/${y}`;
+    }
+
+    function parseDateToISO(input) {
+      const s = String(input || '').trim();
+      let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      let y, mo, d;
+      if (m) {
+        y = parseInt(m[1], 10);
+        mo = parseInt(m[2], 10);
+        d = parseInt(m[3], 10);
+      } else {
+        m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (!m) return null;
+        d = parseInt(m[1], 10);
+        mo = parseInt(m[2], 10);
+        y = parseInt(m[3], 10);
+      }
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+      const dt = new Date(y, mo - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+      return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function addMonthsISO(isoDate, monthsToAdd) {
+      const iso = parseDateToISO(isoDate);
+      if (!iso) return null;
+      const [y, m, d] = iso.split('-').map(Number);
+      const targetMonthIndex = (m - 1) + monthsToAdd;
+      const targetYear = y + Math.floor(targetMonthIndex / 12);
+      const targetMonth = ((targetMonthIndex % 12) + 12) % 12;
+      const lastDayOfTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+      const clampedDay = Math.min(d, lastDayOfTargetMonth);
+      return `${String(targetYear).padStart(4, '0')}-${String(targetMonth + 1).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+    }
+
+    function diffDaysFromToday(isoDate) {
+      const iso = parseDateToISO(isoDate);
+      if (!iso) return null;
+      const [y, m, d] = iso.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function getTodayID() {
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const y = now.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+
+    function loadData() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && Array.isArray(parsed.motors)) return parsed;
+      } catch {}
+      return structuredClone(INITIAL_DATA);
+    }
+
+    let data = loadData();
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      render();
+    }
+
+    function resetAllData() {
+      if (!confirm('Reset semua data ke pengaturan awal?')) return;
+      data = structuredClone(INITIAL_DATA);
+      saveData();
+    }
+
+    function openAddMotorModal() {
+      document.getElementById('addMotorModal').style.display = 'flex';
+    }
+    function closeAddMotorModal() {
+      document.getElementById('addMotorModal').style.display = 'none';
+    }
+
+    function saveNewMotor() {
+      const name = document.getElementById('newMotorName').value.trim();
+      const plate = document.getElementById('newMotorPlate').value.trim() || '-';
+      const type = document.getElementById('newMotorType').value;
+      const currentKm = parseInt(document.getElementById('newMotorKm').value) || 0;
+
+      if (!name) return alert('Nama motor wajib diisi!');
+
+      const id = 'm_' + Date.now();
+      data.motors.push({ id, name, plate, type, currentKm, records: [] });
+      data.activeMotorId = id;
+      closeAddMotorModal();
+      document.getElementById('newMotorName').value = '';
+      document.getElementById('newMotorPlate').value = '';
+      document.getElementById('newMotorKm').value = '';
+      saveData();
+    }
+
+    function deleteMotor(id) {
+      if (!confirm('Hapus unit motor ini beserta semua riwayat servisnya?')) return;
+      data.motors = data.motors.filter(m => m.id !== id);
+      data.activeMotorId = data.motors.length ? data.motors[0].id : null;
+      saveData();
+    }
+
+    function updateKm(motorId, val) {
+      const motor = data.motors.find(m => m.id === motorId);
+      if (motor) {
+        motor.currentKm = parseInt(val) || 0;
+        saveData();
+      }
+    }
+
+    function onIntervalTypeChange() {
+      const type = document.getElementById('intervalType').value;
+      const label = document.getElementById('intervalValueLabel');
+      const input = document.getElementById('partInterval');
+      if (type === 'month') {
+        label.textContent = 'Interval Next (Bulan)';
+        input.placeholder = '6';
+      } else {
+        label.textContent = 'Interval Next (KM)';
+        input.placeholder = '2500';
+      }
+    }
+
+    function addRecord(e, motorId) {
+      e.preventDefault();
+      const motor = data.motors.find(m => m.id === motorId);
+      if (!motor) return;
+
+      const part = document.getElementById('partName').value.trim();
+      const rawDate = document.getElementById('partDate').value.trim();
+      const date = parseDateToISO(rawDate);
+      const km = parseInt(document.getElementById('partKm').value) || 0;
+      const intervalType = document.getElementById('intervalType').value;
+      const intervalVal = parseInt(document.getElementById('partInterval').value) || 0;
+      const notes = document.getElementById('partNotes').value.trim();
+
+      if (!part) return alert('Nama komponen wajib diisi!');
+      if (!date) return alert('Format tanggal tidak valid! Gunakan DD/MM/YYYY (contoh: 24/12/2026).');
+
+      const intervalKm = intervalType === 'km' ? intervalVal : 0;
+      const intervalMonths = intervalType === 'month' ? intervalVal : 0;
+
+      motor.records.unshift({
+        id: 'r_' + Date.now(),
+        part, date, km, intervalType, intervalKm, intervalMonths, notes
+      });
+
+      if (km > motor.currentKm) {
+        motor.currentKm = km;
+      }
+
+      saveData();
+    }
+
+    function deleteRecord(motorId, recId) {
+      const motor = data.motors.find(m => m.id === motorId);
+      if (!motor) return;
+      if (!confirm('Hapus catatan servis ini?')) return;
+      motor.records = motor.records.filter(r => r.id !== recId);
+      saveData();
+    }
+
+    function onPartPresetChange() {
+      const motor = data.motors.find(m => m.id === data.activeMotorId);
+      if (!motor) return;
+      const val = document.getElementById('partPreset').value;
+      if (val) {
+        const preset = DEFAULT_ITEMS[motor.type].find(p => p.name === val);
+        document.getElementById('partName').value = val;
+        if (preset) {
+          document.getElementById('intervalType').value = preset.intervalType;
+          document.getElementById('partInterval').value = preset.intervalValue;
+          onIntervalTypeChange();
+        }
+      }
+    }
+
+    function getStatus(motor, record) {
+      const type = record.intervalType || (record.intervalMonths > 0 ? 'month' : 'km');
+
+      if (type === 'month') {
+        const months = parseInt(record.intervalMonths, 10) || 0;
+        if (months <= 0) return { key: 'ok', label: 'Dicatat', cls: 'badge-ok', nextLabel: '-' };
+        const nextIso = addMonthsISO(record.date, months);
+        if (!nextIso) return { key: 'ok', label: 'Dicatat', cls: 'badge-ok', nextLabel: '-' };
+        const sisaHari = diffDaysFromToday(nextIso);
+        const nextFormatted = formatDateID(nextIso);
+        if (sisaHari <= 0) {
+          return { key: 'danger', label: `Overdue ${Math.abs(sisaHari)} hari`, cls: 'badge-danger', nextLabel: nextFormatted };
+        }
+        if (sisaHari <= 14) {
+          return { key: 'warn', label: `Sisa ${sisaHari} hari`, cls: 'badge-warn', nextLabel: nextFormatted };
+        }
+        return { key: 'ok', label: `Aman (${sisaHari} hari)`, cls: 'badge-ok', nextLabel: nextFormatted };
+      }
+
+      const intervalKm = parseInt(record.intervalKm, 10) || 0;
+      if (intervalKm <= 0) return { key: 'ok', label: 'Dicatat', cls: 'badge-ok', nextLabel: '-' };
+      const nextKm = (parseInt(record.km, 10) || 0) + intervalKm;
+      const sisa = nextKm - (parseInt(motor.currentKm, 10) || 0);
+      const nextFormatted = `${nextKm.toLocaleString('id-ID')} km`;
+      if (sisa <= 0) {
+        return { key: 'danger', label: `Overdue ${Math.abs(sisa).toLocaleString('id-ID')} km`, cls: 'badge-danger', nextLabel: nextFormatted };
+      }
+      if (sisa <= 500) {
+        return { key: 'warn', label: `Sisa ${sisa.toLocaleString('id-ID')} km`, cls: 'badge-warn', nextLabel: nextFormatted };
+      }
+      return { key: 'ok', label: `Aman (${sisa.toLocaleString('id-ID')} km)`, cls: 'badge-ok', nextLabel: nextFormatted };
+    }
+
+    function copyWhatsAppSummary(motorId) {
+      const motor = data.motors.find(m => m.id === motorId);
+      if (!motor) return;
+
+      let text = `*RINGKASAN SERVIS: ${motor.name} (${motor.plate})*\n`;
+      text += `Odometer saat ini: ${motor.currentKm.toLocaleString('id-ID')} km\n\n`;
+      if (!motor.records.length) {
+        text += 'Belum ada riwayat servis.';
+      } else {
+        motor.records.forEach(r => {
+          const st = getStatus(motor, r);
+          text += `• *${r.part}*: Terakhir ${formatDateID(r.date)} (KM ${r.km.toLocaleString('id-ID')}) | Next: ${st.nextLabel} [${st.label}]\n`;
+          if (r.notes) text += `  Catatan: ${r.notes}\n`;
+        });
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => alert('Ringkasan servis disalin! Siap di-paste ke WhatsApp.'))
+          .catch(() => fallbackCopy(text));
+        return;
+      }
+      fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+
+      if (ok) {
+        alert('Ringkasan servis disalin! Siap di-paste ke WhatsApp.');
+      } else {
+        prompt('Salin manual teks ini:', text);
+      }
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `garage-track-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.motors)) {
+            alert('Format data tidak sesuai.');
+            return;
+          }
+          parsed.motors.forEach(m => {
+            if (!Array.isArray(m.records)) m.records = [];
+            m.records.forEach(r => {
+              const iso = parseDateToISO(r.date);
+              if (iso) r.date = iso;
+              if (!r.intervalType) {
+                r.intervalType = (r.intervalMonths > 0) ? 'month' : 'km';
+              }
+            });
+          });
+          data = parsed;
+          saveData();
+          alert('Data berhasil dipulihkan!');
+        } catch {
+          alert('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      const tabsEl = document.getElementById('motorTabs');
+      const mainEl = document.getElementById('mainContent');
+
+      if (!data.motors.length) {
+        tabsEl.innerHTML = '';
+        mainEl.innerHTML = `<div class="card empty">Belum ada unit motor. Klik <b>+ Tambah Motor</b> untuk mulai.</div>`;
+        return;
+      }
+
+      tabsEl.innerHTML = data.motors.map(m => `
+        <button class="tab ${m.id === data.activeMotorId ? 'active' : ''}" onclick="data.activeMotorId='${m.id}'; saveData();">
+          <span>${m.name}</span>
+        </button>
+      `).join('');
+
+      const motor = data.motors.find(m => m.id === data.activeMotorId) || data.motors[0];
+      const presets = DEFAULT_ITEMS[motor.type] || [];
+      const todayID = getTodayID();
+
+      let countOk = 0, countWarn = 0, countDanger = 0;
+      motor.records.forEach(r => {
+        const s = getStatus(motor, r).key;
+        if (s === 'danger') countDanger++;
+        else if (s === 'warn') countWarn++;
+        else countOk++;
+      });
+
+      mainEl.innerHTML = `
+        <div class="card">
+          <div class="motor-header">
+            <div class="motor-title">
+              <h2>${motor.name}</h2>
+              <div class="meta">
+                <span class="plate-tag">${motor.plate}</span>
+                <span class="type-tag">${motor.type}</span>
+              </div>
+            </div>
+            <div class="km-box">
+              <div>
+                <div class="km-label">Odometer</div>
+                <input type="number" value="${motor.currentKm}" onchange="updateKm('${motor.id}', this.value)" />
+              </div>
+              <span class="km-unit">KM</span>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="lbl">Total Catatan</div>
+              <div class="num">${motor.records.length}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Aman</div>
+              <div class="num" style="color:var(--green)">${countOk}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Segera Servis</div>
+              <div class="num" style="color:var(--amber)">${countWarn}</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Wajib / Overdue</div>
+              <div class="num" style="color:var(--accent)">${countDanger}</div>
+            </div>
+          </div>
+
+          <div class="section-title">Input Servis / Ganti Part</div>
+          <form onsubmit="addRecord(event, '${motor.id}')">
+            <div class="grid-form">
+              <div>
+                <label>Preset Komponen</label>
+                <select id="partPreset" onchange="onPartPresetChange()">
+                  <option value="">-- Pilih cepat --</option>
+                  ${presets.map(p => {
+                    const unit = p.intervalType === 'month' ? 'bln' : 'km';
+                    return `<option value="${p.name}">${p.name} (${p.intervalValue.toLocaleString('id-ID')} ${unit})</option>`;
+                  }).join('')}
+                </select>
+              </div>
+              <div>
+                <label>Nama Komponen</label>
+                <input type="text" id="partName" placeholder="Misal: Oli Mesin" required />
+              </div>
+              <div>
+                <label>Tanggal Ganti (DD/MM/YYYY)</label>
+                <input type="text" id="partDate" value="${todayID}" placeholder="DD/MM/YYYY" pattern="\\d{2}/\\d{2}/\\d{4}" required />
+              </div>
+              <div>
+                <label>Pada KM</label>
+                <input type="number" id="partKm" value="${motor.currentKm}" required />
+              </div>
+              <div>
+                <label>Jenis Interval</label>
+                <select id="intervalType" onchange="onIntervalTypeChange()">
+                  <option value="km">Odometer (KM)</option>
+                  <option value="month">Bulan</option>
+                </select>
+              </div>
+              <div>
+                <label id="intervalValueLabel">Interval Next (KM)</label>
+                <input type="number" id="partInterval" placeholder="2500" />
+              </div>
+              <div>
+                <label>Catatan / Merk</label>
+                <input type="text" id="partNotes" placeholder="Merk oli, bengkel..." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Simpan Log Servis</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div class="section-title" style="margin-bottom:0;">Log Perawatan &amp; Status</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-wa" onclick="copyWhatsAppSummary('${motor.id}')">Salin WA / Bengkel</button>
+              <button class="btn btn-danger" onclick="deleteMotor('${motor.id}')">Hapus Unit</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Komponen</th>
+                  <th>Tanggal</th>
+                  <th>KM Ganti</th>
+                  <th>Next Servis</th>
+                  <th>Status</th>
+                  <th>Catatan</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${motor.records.length ? motor.records.map(r => {
+                  const st = getStatus(motor, r);
+                  return `
+                    <tr>
+                      <td><b>${r.part}</b></td>
+                      <td>${formatDateID(r.date)}</td>
+                      <td>${r.km.toLocaleString('id-ID')} km</td>
+                      <td>${st.nextLabel}</td>
+                      <td><span class="badge ${st.cls}">${st.label}</span></td>
+                      <td style="color:var(--muted)">${r.notes || '-'}</td>
+                      <td><button class="btn btn-danger" style="padding:4px 9px;" onclick="deleteRecord('${motor.id}', '${r.id}')">×</button></td>
+                    </tr>
+                  `;
+                }).join('') : `<tr><td colspan="7" class="empty">Belum ada log servis untuk unit ini.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>

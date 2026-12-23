@@ -1,0 +1,12 @@
+{
+  "appId": "com.myweb.app",
+  "appName": "Aplikasi Saya",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -10,7 +10,7 @@ on:
       app_id:
         description: 'Package ID (contoh: com.nama.aplikasi)'
         required: true
-        default: 'com.myweb.app'
+        default: 'com.garagetrack.app'
 
 jobs:
   build-android:

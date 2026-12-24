@@ -13,10 +13,10 @@ on:
         default: 'com.garagetrack.app'
 
 jobs:
-   build-android:
-    runs-on: ubuntu-latest
+  build-android:
+   runs-on: ubuntu-latest
 
-    steps:
+   steps:
       - name: 1. Ambil file repositori
         uses: actions/checkout@v4
 

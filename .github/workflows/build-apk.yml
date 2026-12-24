@@ -1,4 +1,4 @@
-name: Build APK dari HTML
+6name: Build APK dari HTML
 
 on:
   workflow_dispatch:
@@ -70,14 +70,14 @@ jobs:
           fi
           - name: 8b. Pastikan ic_launcher_background tersedia
         run: |
-       mkdir -p android/app/src/main/res/values
-       cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
-       <?xml version="1.0" encoding="utf-8"?>
-       <resources>
+         mkdir -p android/app/src/main/res/values
+         cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+         <?xml version="1.0" encoding="utf-8"?>
+         <resources>
            <color name="ic_launcher_background">#111827</color>
-       </resources>
-       EOF
-       for f in android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml; do
+         </resources>
+         EOF
+         for f in android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml; do
          if [ -f "$f" ]; then
            cat << 'EOF' > "$f"
            <?xml version="1.0" encoding="utf-8"?>
@@ -87,7 +87,7 @@ jobs:
            </adaptive-icon>
            EOF
          fi
-       done
+         done
        - name: 9. Compile APK (Debug)
         working-directory: android
         run: |

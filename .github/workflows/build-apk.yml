@@ -1,4 +1,4 @@
-6name: Build APK dari HTML
+name: Build APK dari HTML
 
 on:
   workflow_dispatch:

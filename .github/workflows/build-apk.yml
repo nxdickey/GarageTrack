@@ -68,7 +68,7 @@ jobs:
           if [ -f "assets/icon-only.png" ]; then
             npx capacitor-assets generate --android
           fi
-      - name: 8b. Pastikan ic_launcher_background tersedia
+          - name: 8b. Pastikan ic_launcher_background tersedia
      run: |
        mkdir -p android/app/src/main/res/values
        cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
@@ -82,13 +82,12 @@ jobs:
            cat << 'EOF' > "$f"
            <?xml version="1.0" encoding="utf-8"?>
            <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-           <background android:drawable="@color/ic_launcher_background"/>
-           <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+               <background android:drawable="@color/ic_launcher_background"/>
+               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
            </adaptive-icon>
            EOF
          fi
        done
-      
        - name: 9. Compile APK (Debug)
         working-directory: android
         run: |
